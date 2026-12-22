@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "beforeugone.tokens",
+  "name": "Token usage",
+  "version": "1.0.0",
+  "author": "BeforeUgone",
+  "description": "Shows today's AI token usage and cost from the local `tokens` command in the bar, with a tabbed share-card style popup for local daily tokens, all-device daily tokens, time-range and model-family filters, model logos and prices, leaderboard ranks and per-device totals.",
+  "license": "MIT",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Token usage",
+    "description": "Today's token usage and cost from the local `tokens` command, refreshed on a timer, plus all-device totals and live daily/overall leaderboard ranks from the public tokens.ci API. Click for a share-card style card with 本机/全部设备 tabs, today/7d/30d/all and model-family filters, model logos and prices, ranks and per-device usage; right click to refresh now.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "intervalSec": 60,
+      "showCost": true,
+      "showAllDevices": true,
+      "showAllDevicesInBar": true,
+      "devicesIntervalSec": 300,
+      "showRank": true,
+      "showRankInBar": true
+    },
+    "schema": [
+      {
+        "key": "intervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 15,
+        "max": 3600,
+        "step": 15,
+        "defaultValue": 60,
+        "description": "How often the widget runs `tokens submit --dry-run --today --json` in the background."
+      },
+      {
+        "key": "showCost",
+        "type": "boolean",
+        "label": "Show cost in the bar",
+        "defaultValue": true,
+        "description": "Shows today's estimated cost next to the token count."
+      },
+      {
+        "key": "showAllDevices",
+        "type": "boolean",
+        "label": "Show all-device usage",
+        "defaultValue": true,
+        "description": "Fetches per-device totals from the public https://tokens.ci/api/users/<username>/devices endpoint for the logged-in username (from `tokens status --json`). Disable to keep the plugin fully local."
+      },
+      {
+        "key": "showAllDevicesInBar",
+        "type": "boolean",
+        "label": "Show all-device total in the bar",
+        "defaultValue": true,
+        "description": "Appends the all-device token total to the bar label, e.g. `4.31M $0.30 · 103.1B`."
+      },
+      {
+        "key": "devicesIntervalSec",
+        "type": "integer",
+        "label": "All-device & rank refresh interval (seconds)",
+        "min": 60,
+        "max": 3600,
+        "step": 60,
+        "defaultValue": 300,
+        "description": "How often to refresh all-device totals and leaderboard ranks from tokens.ci."
+      },
+      {
+        "key": "showRank",
+        "type": "boolean",
+        "label": "Show leaderboard ranks",
+        "defaultValue": true,
+        "description": "Fetches your live daily rank and overall rank from the public https://tokens.ci/api/leaderboard endpoint for the logged-in username (from `tokens status --json`). Disable to keep the plugin fully local."
+      },
+      {
+        "key": "showRankInBar",
+        "type": "boolean",
+        "label": "Show ranks in the bar",
+        "defaultValue": true,
+        "description": "Appends daily/overall ranks to the bar label, e.g. `4.31M $0.30 · 103.1B · #39/#92`."
+      }
+    ]
+  }
+}
