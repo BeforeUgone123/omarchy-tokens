@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
@@ -826,13 +825,30 @@ BarWidget {
       flickableDirection: Flickable.VerticalFlick
       interactive: contentHeight > height
 
-      ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
-
       onHeightChanged: contentY = Math.max(0, Math.min(contentY, contentHeight - height))
+
+      // Transparent wheel catcher above the card: it takes wheel events but
+      // leaves clicks and drags to the card and the Flickable below.
+      Item {
+        width: flick.width
+        height: flick.height
+        y: flick.contentY
+        z: 1000
+
+        WheelHandler {
+          onWheel: function(event) {
+            var delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.pixelDelta.y
+            if (delta === 0) return
+            var maxY = Math.max(0, flick.contentHeight - flick.height)
+            flick.contentY = Math.max(0, Math.min(maxY, flick.contentY - delta * 0.7))
+            event.accepted = true
+          }
+        }
+      }
 
       Card {
         id: card
-        width: flick.width
+        width: flick.width - (flick.contentHeight > flick.height ? Style.space(10) : 0)
         strings: strings
         today: root.today
         week: root.week
@@ -854,6 +870,17 @@ BarWidget {
         fontFamily: button.fontFamily
 
         onTabChanged: flick.contentY = 0
+      }
+
+      Rectangle {
+        visible: flick.contentHeight > flick.height
+        z: 10
+        width: Style.space(3)
+        height: Math.max(Style.space(24), flick.height * flick.height / Math.max(1, flick.contentHeight))
+        radius: width / 2
+        color: Util.alpha(Commons.Color.popups.text, 0.3)
+        x: flick.width - width
+        y: flick.contentY / Math.max(1, flick.contentHeight - flick.height) * (flick.height - height)
       }
     }
   }
