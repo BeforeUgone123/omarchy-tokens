@@ -12,7 +12,7 @@ The Devin mark is from the same lobe-icons set.
 
 All model and company names and marks are trademarks of their respective
 owners and are used only to identify the models shown in the usage data.
-They are not covered by this plugin's MIT license.
+They are not covered by this plugin's MITNC-1.0 license.
 
 ## Data
 

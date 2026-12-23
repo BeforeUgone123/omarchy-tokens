@@ -121,7 +121,7 @@ omarchy plugin remove beforeugone.tokens
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Third-party marks and attribution are listed in
+MITNC-1.0 (MIT + NO CLAUDE). See [LICENSE](LICENSE). Third-party marks and attribution are listed in
 [NOTICE.md](NOTICE.md).
 
 中文说明：[README.zh-CN.md](README.zh-CN.md)

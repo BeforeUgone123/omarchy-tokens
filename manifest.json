@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "BeforeUgone",
   "description": "Shows today's AI token usage and cost from the local `tokens` command in the bar, with a tabbed share-card style popup for local daily tokens, all-device daily tokens, time-range and model-family filters, model logos and prices, leaderboard ranks and per-device totals.",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "kinds": [
     "bar-widget"
   ],

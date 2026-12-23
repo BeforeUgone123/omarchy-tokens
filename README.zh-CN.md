@@ -107,4 +107,4 @@ omarchy plugin remove beforeugone.tokens
 
 ## 许可证
 
-MIT，详见 [LICENSE](LICENSE)。第三方品牌图标和归属说明见 [NOTICE.md](NOTICE.md)。
+MITNC-1.0（MIT + NO CLAUDE），详见 [LICENSE](LICENSE)。第三方品牌图标和归属说明见 [NOTICE.md](NOTICE.md)。
