@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
@@ -552,6 +553,7 @@ BarWidget {
 
   onPopupOpenChanged: {
     if (popupOpen) {
+      flick.contentY = 0
       refreshDetails()
       refreshOnline()
       if (!todayProc.running) refresh()
@@ -814,28 +816,45 @@ BarWidget {
     contentWidth: popup.fittedContentWidth(Style.space(380))
     contentHeight: popup.fittedContentHeight(card.implicitHeight)
 
-    Card {
-      id: card
-      width: parent.width
-      strings: strings
-      today: root.today
-      week: root.week
-      month: root.month
-      failed: root.failed
-      lastUpdated: root.lastUpdated
-      allDevices: root.allDevices
-      devicesLoading: root.devicesLoading
-      devicesFailed: root.devicesFailed
-      showAllDevices: root.showAllDevices
-      rankDaily: root.rankDaily
-      rankAll: root.rankAll
-      rankLoading: root.rankLoading
-      rankFailed: root.rankFailed
-      showRank: root.showRank
-      profileAll: root.profileAll
-      profileLoading: root.profileLoading
-      profileFailed: root.profileFailed
-      fontFamily: button.fontFamily
+    Flickable {
+      id: flick
+      anchors.fill: parent
+      contentWidth: width
+      contentHeight: card.implicitHeight
+      clip: true
+      boundsBehavior: Flickable.StopAtBounds
+      flickableDirection: Flickable.VerticalFlick
+      interactive: contentHeight > height
+
+      ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+
+      onHeightChanged: contentY = Math.max(0, Math.min(contentY, contentHeight - height))
+
+      Card {
+        id: card
+        width: flick.width
+        strings: strings
+        today: root.today
+        week: root.week
+        month: root.month
+        failed: root.failed
+        lastUpdated: root.lastUpdated
+        allDevices: root.allDevices
+        devicesLoading: root.devicesLoading
+        devicesFailed: root.devicesFailed
+        showAllDevices: root.showAllDevices
+        rankDaily: root.rankDaily
+        rankAll: root.rankAll
+        rankLoading: root.rankLoading
+        rankFailed: root.rankFailed
+        showRank: root.showRank
+        profileAll: root.profileAll
+        profileLoading: root.profileLoading
+        profileFailed: root.profileFailed
+        fontFamily: button.fontFamily
+
+        onTabChanged: flick.contentY = 0
+      }
     }
   }
 }
